@@ -13,6 +13,7 @@ License: 	LGPL
 Group:		System/Libraries
 BuildRequires:	cmake(ECM)
 BuildRequires:	extra-cmake-modules-plasma5
+BuildRequires:	cmake(Qt5LinguistTools)
 BuildRequires:	pkgconfig(Qt5Core)
 BuildRequires:	pkgconfig(Qt5Network)
 BuildRequires:	pkgconfig(Qt5Test)
