@@ -63,6 +63,23 @@ Developer documentation for %{name} for use with Qt Assistant
 %ninja -C build
 
 %install
+# Doxygen exits 0 when qhelpgenerator fails, and with QUIET the
+# message is only in the doxygen warn log. Surface it before install.
+if [ ! -f build/src/KF5Archive.qch ]; then
+	echo "QCH missing after build"
+	find build \( -name '*.qch' -o -name '*.qhp' -o -name '*ECMQchDoxygen.config.log' \) -print
+	echo "===== doxygen warn log ====="
+	cat build/src/KF5Archive_ECMQchDoxygen.config.log || true
+	echo "===== qch settings ====="
+	grep -E '^(GENERATE_QHP|QCH_FILE|QHG_LOCATION|QHP_NAMESPACE|HTML_OUTPUT|OUTPUT_DIRECTORY|CLANG_ASSISTED_PARSING) ' build/src/KF5Archive_ECMQchDoxygen.config || true
+	qhp=$(find build -name index.qhp -print -quit)
+	if [ -n "$qhp" ]; then
+		echo "===== rerun qhelpgenerator on $qhp ====="
+		/usr/lib64/qt5/bin/qhelpgenerator "$qhp" -o build/src/KF5Archive.qch || echo "qhelpgenerator exit $?"
+		ls -l build/src/KF5Archive.qch || true
+	fi
+	exit 1
+fi
 %ninja_install -C build
 %find_lang karchive5_qt --with-qt --all-name
 
