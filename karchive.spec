@@ -12,6 +12,7 @@ URL:		https://kde.org/
 License: 	LGPL
 Group:		System/Libraries
 BuildRequires:	cmake(ECM)
+BuildRequires:	extra-cmake-modules-plasma5
 BuildRequires:	pkgconfig(Qt5Core)
 BuildRequires:	pkgconfig(Qt5Network)
 BuildRequires:	pkgconfig(Qt5Test)
